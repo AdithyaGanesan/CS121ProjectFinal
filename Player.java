@@ -36,10 +36,11 @@ public class Player implements Serializable{
     }
     public boolean playedFor(String club){
         for (String c : clubs){
-            if(c.equalsIgnoreCase(club.trim)){
+            if(c.equalsIgnoreCase(club.trim())){
                 return true;
             }
         }
+        return false;
     }
 
     public String getName() { return name; }
