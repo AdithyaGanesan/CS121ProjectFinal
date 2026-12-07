@@ -139,6 +139,10 @@ public class WikidataClient {
                 .GET()
                 .build();
         HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() == 429) {
+            Thread.sleep(3000);   // asked to slow down: wait 3 seconds, try once more
+            response = http.send(request, HttpResponse.BodyHandlers.ofString());
+        }
         if (response.statusCode() != 200) {
             throw new IOException("HTTP " + response.statusCode());
         }
