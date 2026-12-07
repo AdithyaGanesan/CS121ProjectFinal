@@ -11,11 +11,11 @@ public class CareerQuestion extends Question{
     }
 
     private static String buildPrompt(String nationality, String club, boolean retiredOnly){
-        String retired = "";
-        if(retiredOnly){
-            retired = "retired";
+        String retiredWord = "";
+        if (retiredOnly) {
+            retiredWord = "retired ";
         }
-        return "Name a " + retired + "player from " + nationality + " who played for " + club + ".";
+        return "Name a " + retiredWord + "player from " + nationality + " who played for " + club + ".";
     }
 
     @Override

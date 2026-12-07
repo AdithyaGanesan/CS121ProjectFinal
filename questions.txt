@@ -1,0 +1,39 @@
+TWOCLUB | FC Barcelona             | Real Madrid CF
+TWOCLUB | AC Milan                 | Inter Milan
+TWOCLUB | Arsenal F.C.             | Tottenham Hotspur F.C.
+TWOCLUB | Manchester United F.C.   | Manchester City F.C.
+TWOCLUB | Liverpool F.C.           | Everton F.C.
+TWOCLUB | Celtic F.C.              | Rangers F.C.
+TWOCLUB | AS Roma                  | SS Lazio
+TWOCLUB | Real Madrid CF           | Atlético Madrid
+TWOCLUB | SL Benfica               | FC Porto
+TWOCLUB | Galatasaray S.K.         | Fenerbahçe S.K.
+TWOCLUB | FC Bayern Munich         | Borussia Dortmund
+TWOCLUB | Chelsea F.C.             | Liverpool F.C.
+TWOCLUB | Paris Saint-Germain F.C. | FC Barcelona
+TWOCLUB | Juventus FC              | AC Milan
+TWOCLUB | AFC Ajax                 | FC Barcelona
+TWOCLUB | Manchester United F.C.   | Real Madrid CF
+TWOCLUB | Arsenal F.C.             | FC Barcelona
+TWOCLUB | Bayer 04 Leverkusen      | Chelsea F.C.
+TWOCLUB | Olympique Lyonnais       | Real Madrid CF
+TWOCLUB | Sporting CP              | Manchester United F.C.
+CAREER  | France      | Arsenal F.C.           | retired
+CAREER  | Netherlands | Arsenal F.C.           | retired
+CAREER  | Brazil      | FC Barcelona           | retired
+CAREER  | Netherlands | FC Barcelona           | retired
+CAREER  | Brazil      | AC Milan               | retired
+CAREER  | Italy       | Juventus FC            | retired
+CAREER  | Germany     | FC Bayern Munich       | retired
+CAREER  | Argentina   | Inter Milan
+CAREER  | Portugal    | Manchester United F.C.
+CAREER  | Spain       | Liverpool F.C.
+CAREER  | Colombia    | FC Porto
+CAREER  | Germany     | Chelsea F.C.
+CAREER  | Croatia     | Real Madrid CF
+CAREER  | Belgium     | Chelsea F.C.
+CAREER  | Uruguay     | AFC Ajax
+CAREER  | France      | Real Madrid CF
+CAREER  | Nigeria     | Chelsea F.C.
+CAREER  | Brazil      | Paris Saint-Germain F.C.
+CAREER  | United Kingdom | Real Madrid CF

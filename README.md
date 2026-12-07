@@ -21,11 +21,9 @@ classDiagram
         +getPrompt() String
     }
 
-    class TournamentQuestion {
-        -String team
-        -String competition
-        -int season
-        -ApiFootballClient api
+    class TwoClubQuestion {
+        -String clubA
+        -String clubB
         +matches(Player p) boolean
     }
 
@@ -62,12 +60,6 @@ classDiagram
         +tierFor(Player p) String
     }
 
-    class ApiFootballClient {
-        -String apiKey
-        -HashMap~String, Integer~ leagueIds
-        +scoredFor(Player p, String team, String competition, int season) boolean
-    }
-
     class WikidataClient {
         +searchPlayers(String name) ArrayList~Player~
     }
@@ -80,14 +72,13 @@ classDiagram
         +normalize(String s)$ String
     }
 
-    Game o-- Question : holds
+    Game o-- Question
     Game --> PlayerLookup
     Game --> PopularityScorer
-    Question <|-- TournamentQuestion
+    Question <|-- TwoClubQuestion
     Question <|-- CareerQuestion
     Question --> PlayerLookup
-    TournamentQuestion --> ApiFootballClient
-    PlayerLookup o-- Player : caches
+    PlayerLookup o-- Player
     PlayerLookup --> WikidataClient
     PlayerLookup --> PageviewsClient
     PlayerLookup --> NameNormalizer

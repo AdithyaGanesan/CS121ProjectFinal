@@ -1,24 +1,33 @@
+import java.io.FileNotFoundException;
+
 public class Main {
+    //cashe file to prevent redundant lookups
+    private static final String CACHE_FILE = "cache.dat";
+    private static final String DEFAULT_QUESTIONS = "questions.txt";
+
     public static void main(String[] args) {
-        PlayerLookup lookup = new PlayerLookup();
+        String questionsFile = DEFAULT_QUESTIONS;
+        if (args.length > 0) {
+            questionsFile = args[0];
+        }
 
-        Player zagadou = new Player("Dan-Axel Zagadou", "TEST-1", "Dan-Axel_Zagadou", "France", false, 30000);
-        zagadou.addClub("Borussia Dortmund");
-        zagadou.addAlias("Zagadou");
-        lookup.addPlayer(zagadou);
+        PlayerLookup lookup = new PlayerLookup(new WikidataClient(), new PageviewsClient());
+        lookup.loadCache(CACHE_FILE);
 
-        Player kehl = new Player("Sebastian Kehl", "TEST-2", "Sebastian_Kehl", "Germany", true, 60000);
-        kehl.addClub("Borussia Dortmund");
-        kehl.addAlias("Kehl");
-        lookup.addPlayer(kehl);
+        Game game = new Game(lookup, new PopularityScorer());
+        try {
+            game.loadQuestions(questionsFile);
+        } catch (FileNotFoundException e) {
+            System.out.println("Couldn't find " + questionsFile);
+            return;
+        }
 
-        Question q = new CareerQuestion("France", "Borussia Dortmund", false, lookup);
-        System.out.println(q.getPrompt());
-        System.out.println("zagadou -> " + q.check("zagadou"));   
-        System.out.println("kehl    -> " + q.check("kehl"));      
-        System.out.println("messi   -> " + q.check("messi"));     
+        if (game.getQuestionCount() == 0) {
+            System.out.println("No valid questions in " + questionsFile + ".");
+            return;
+        }
 
-        Question retired = new CareerQuestion("France", "Borussia Dortmund", true, lookup);
-        System.out.println("zagadou (retired q) -> " + retired.check("zagadou"));  // null: not retired
+        game.play();
+        lookup.saveCache(CACHE_FILE);
     }
 }
